@@ -1,87 +1,92 @@
 import "./Experience.css";
 
+type ExperienceType = "work" | "project" | "education";
+
 interface Experience {
   id: number;
   title: string;
   company: string;
   period: string;
-  type: "work" | "education" | "freelance" | "future";
+  type: ExperienceType;
+  current?: boolean;
   description: string[];
   skills: string[];
 }
 
+// Rótulos em português (antes apareciam "work", "education", "freelance"...).
+const TYPE_LABEL: Record<ExperienceType, string> = {
+  work: "Trabalho",
+  project: "Projeto",
+  education: "Formação",
+};
+
+// Ordem: do mais recente para o mais antigo, como em um currículo.
 const experiences: Experience[] = [
   {
     id: 1,
-    title: "Instalador de Infraestrutura Telecom",
-    company: "Tecnomult",
-    period: "2022 — 2024",
+    title: "Analista de Sistemas Jr (Front-end)",
+    company: "Bloom Health",
+    period: "Fev 2026 — Presente",
     type: "work",
+    current: true,
     description: [
-      "Implementação e manutenção de infraestrutura de redes lógica e física.",
-      "Configuração de ativos de rede e garantia de conectividade de alta performance.",
-      "Resolução de problemas críticos em ambientes de missão dedicada.",
+      "Desenvolvo o front-end do Bloomhealth Clinic, software de gestão para clínicas multidisciplinares, com React, TypeScript e Tailwind CSS.",
+      "Transformo layouts do Figma em componentes escaláveis, reutilizáveis e responsivos, com foco em UX/UI e performance.",
+      "Integro as interfaces às APIs do sistema e aplico Clean Code e componentização para manter o código sustentável.",
     ],
-    skills: ["Redes", "Infraestrutura", "Hardware", "Troubleshooting"],
-  },
-  {
-    id: 4,
-    title: "Desenvolvedor Fullstack Freelancer",
-    company: "Projetos Independentes",
-    period: "2024 — Presente",
-    type: "freelance",
-    description: [
-      "Desenvolvimento de Landing Pages de alta conversão e sistemas de gestão personalizados.",
-      "Consultoria técnica para pequenos negócios, unindo visão de infraestrutura e software.",
-      "Arquitetura de soluções mobile com React Native e Expo.",
-    ],
-    skills: ["Next.js", "React Native", "UI/UX", "Consultoria Técnica"],
+    skills: ["React", "TypeScript", "Tailwind CSS", "Figma", "REST APIs", "Clean Code"],
   },
   {
     id: 2,
-    title: "Desenvolvedor Fullstack Javascript",
-    company: "Bootcamp Generation Brasil",
-    period: "Jan 2026 — Mar 2026",
-    type: "education",
+    title: "Líder Técnico e Dev Front-end",
+    company: "Serviços Já · Senac I.de.i.as",
+    period: "Abr 2025 — Presente",
+    type: "project",
+    current: true,
     description: [
-      "Desenvolvimento de aplicações ponta a ponta utilizando a stack TypeScript, NestJS e React.",
-      "Foco intensivo em Soft Skills: trabalho em equipe, comunicação assertiva e ética profissional.",
-      "Criação do projeto 'Nutrigo', aplicando metodologias ágeis e Clean Code.",
+      "Plataforma de contratação de serviços domésticos, selecionada para a pré-incubação da Incubadora I.de.i.as (Senac).",
+      "Liderei a parte técnica com Scrum e a arquitetura do front-end em React, com geolocalização (Leaflet e Google Maps) e dashboard de métricas.",
+      "Integração assíncrona com APIs de IA e banco PostgreSQL.",
     ],
-    skills: [
-      "NestJS",
-      "TypeScript",
-      "React",
-      "Soft Skills",
-      "Metodologias Ágeis",
-    ],
+    skills: ["React", "JavaScript", "MUI", "Leaflet", "PostgreSQL", "Scrum"],
   },
   {
     id: 3,
-    title: "Desenvolvedor Fullstack",
-    company: "Bootcamp Atlântico Avanti",
+    title: "Bootcamp Full Stack JavaScript",
+    company: "Generation Brasil",
+    period: "Nov 2025 — Mar 2026",
+    type: "education",
+    description: [
+      "480h de formação com participação em 3 ecossistemas completos (back-end e front-end), em equipes multidisciplinares com Scrum.",
+      "3 back-ends com NestJS e TypeScript, integrados a bancos SQL via TypeORM.",
+      "Projeto Nutrigo: delivery de alimentação saudável com React, TypeScript, Tailwind e Jest.",
+    ],
+    skills: ["NestJS", "TypeScript", "React", "TypeORM", "Jest", "Scrum"],
+  },
+  {
+    id: 4,
+    title: "Bootcamp Full Stack JavaScript",
+    company: "Escola Atlântico Avanti",
     period: "Jan 2026 — Mar 2026",
     type: "education",
     description: [
-      "Especialização em arquiteturas escaláveis e integração de sistemas modernos.",
-      "Simulação de ambiente real de trabalho com Sprints semanais e revisão de código.",
-      "Implementação de sistemas de autenticação robustos e gestão de bancos de dados relacionais.",
+      "Simulação de ambiente real de trabalho, com sprints semanais e revisão de código.",
+      "Implementação de autenticação com JWT e gestão de bancos de dados relacionais.",
     ],
     skills: ["Node.js", "Prisma", "PostgreSQL", "JWT", "Code Review"],
   },
-
   {
     id: 5,
-    title: "Seu Próximo Grande Desafio",
-    company: "Sua Empresa...",
-    period: "2026 — Futuro",
-    type: "future",
+    title: "Técnico de Redes",
+    company: "Tecnomulti",
+    period: "Ago 2023 — Mai 2025",
+    type: "work",
     description: [
-      "Pronto para aplicar minha base técnica e resiliência para resolver os problemas do seu time.",
-      "Comprometido com a entrega de código de qualidade e evolução constante.",
-      "Disponível para transformar café em código escalável.",
+      "Instalação, configuração e manutenção de infraestrutura de redes, com cabeamento estruturado e diagnóstico de falhas em ambientes críticos.",
+      "Promovido do atendimento B2C para a operação corporativa (B2B) por desempenho técnico, com contato direto com clientes e gestores de TI.",
+      "Visão sistêmica de redes que hoje uso para otimizar o consumo de APIs e a performance no front-end.",
     ],
-    skills: ["Sua Stack", "Inovação", "Liderança Técnica", "Proatividade"],
+    skills: ["Redes", "Cabeamento estruturado", "Troubleshooting", "Atendimento B2B"],
   },
 ];
 
@@ -91,14 +96,19 @@ const TimeSection = () => {
       <p className="section-subtitle">Carreira & Evolução</p>
       <h2 className="section-title">Minha Experiência</h2>
 
-      <div className="timeline-container">
+      <ol className="timeline-container">
         {experiences.map((exp) => (
-          <div className={`timeline-item ${exp.type}`} key={exp.id}>
-            <div className="timeline-dot"></div>
+          <li
+            className={`timeline-item ${exp.type}${exp.current ? " current" : ""}`}
+            key={exp.id}
+          >
+            <div className="timeline-dot" aria-hidden="true"></div>
             <div className="timeline-date">{exp.period}</div>
 
             <div className="timeline-content glass-card">
-              <span className={`exp-type-tag ${exp.type}`}>{exp.type}</span>
+              <span className={`exp-type-tag ${exp.type}`}>
+                {exp.current ? "Atual" : TYPE_LABEL[exp.type]}
+              </span>
               <h3>{exp.title}</h3>
               <h4 className="company-name">{exp.company}</h4>
 
@@ -116,8 +126,19 @@ const TimeSection = () => {
                 ))}
               </div>
             </div>
-          </div>
+          </li>
         ))}
+      </ol>
+
+      <div className="exp-cta">
+        <p>
+          Aberto a vagas de <strong>Desenvolvedor Front-end ou Full Stack</strong>{" "}
+          (React, TypeScript, Next.js e NestJS).
+        </p>
+        {/* Troque "#contact" pelo id da sua seção de contato */}
+        <a className="exp-cta-link" href="#contato">
+          Vamos conversar
+        </a>
       </div>
     </section>
   );

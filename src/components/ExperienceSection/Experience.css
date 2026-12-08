@@ -9,6 +9,7 @@
   margin: 50px auto;
   position: relative;
   padding-left: 30px;
+  list-style: none;
 }
 
 /* Linha Vertical da Timeline */
@@ -39,14 +40,15 @@
   z-index: 2;
 }
 
-.timeline-item.future .timeline-dot {
-  background: #ff69b4;
-  box-shadow: 0 0 10px #ff69b4;
+/* Experiências em andamento */
+.timeline-item.current .timeline-dot {
+  background: #3ddc84;
+  box-shadow: 0 0 0 4px rgba(61, 220, 132, 0.2), 0 0 10px #3ddc84;
 }
 
 .timeline-date {
-  font-size: 0.85rem;
-  color: #666;
+  font-size: 0.9rem;
+  color: #9aa0ac;
   margin-bottom: 10px;
   font-weight: 600;
 }
@@ -54,6 +56,7 @@
 .glass-card {
   background: rgba(255, 255, 255, 0.03);
   backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 20px;
   padding: 25px;
@@ -65,16 +68,25 @@
   border-color: rgba(255, 255, 255, 0.2);
 }
 
+.timeline-item.current .glass-card {
+  border-color: rgba(61, 220, 132, 0.35);
+}
+
 .exp-type-tag {
-  font-size: 0.6rem;
+  font-size: 0.72rem;
   text-transform: uppercase;
   padding: 3px 10px;
   border-radius: 20px;
   background: #1a1a1a;
-  color: #aaa;
+  color: #b4b4bd;
   margin-bottom: 10px;
   display: inline-block;
   letter-spacing: 1px;
+}
+
+.timeline-item.current .exp-type-tag {
+  color: #3ddc84;
+  background: rgba(61, 220, 132, 0.1);
 }
 
 .timeline-content h3 {
@@ -84,7 +96,7 @@
 }
 
 .company-name {
-  color: #3b82f6;
+  color: #6ea8fe;
   font-size: 1rem;
   margin-bottom: 15px;
   font-weight: 500;
@@ -97,11 +109,12 @@
 }
 
 .exp-description li {
-  font-size: 0.9rem;
-  color: #aaa;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: #c0c0c8;
   margin-bottom: 8px;
   position: relative;
-  padding-left: 15px;
+  padding-left: 18px;
 }
 
 .exp-description li::before {
@@ -119,21 +132,56 @@
 
 .skill-pill {
   background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   padding: 4px 12px;
   border-radius: 50px;
-  font-size: 0.75rem;
-  color: #888;
+  font-size: 0.8rem;
+  color: #b4b4bd;
 }
 
-/* Estilo Especial para o Card do Futuro */
-.timeline-item.future .glass-card {
-  border: 1px dashed #ff69b4;
-  background: rgba(255, 105, 180, 0.02);
+/* Chamada final no lugar do card "Seu Próximo Grande Desafio" */
+.exp-cta {
+  max-width: 900px;
+  margin: 10px auto 0;
+  padding: 24px 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  border-radius: 16px;
+  background: rgba(124, 58, 237, 0.08);
+  border: 1px solid rgba(124, 58, 237, 0.35);
 }
 
-.timeline-item.future .company-name {
-  color: #ff69b4;
+.exp-cta p {
+  margin: 0;
+  color: #d0d0d6;
+  line-height: 1.5;
+}
+
+.exp-cta strong {
+  color: #fff;
+}
+
+.exp-cta-link {
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 10px 22px;
+  border-radius: 12px;
+  background-image: linear-gradient(90deg, #7c3aed, #c026d3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.exp-cta-link:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(192, 38, 211, 0.4);
+}
+
+.exp-cta-link:focus-visible {
+  outline: 3px solid #c4a1ff;
+  outline-offset: 3px;
 }
 
 @media (max-width: 600px) {
@@ -142,5 +190,19 @@
   }
   .timeline-content h3 {
     font-size: 1.1rem;
+  }
+  .glass-card {
+    padding: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-card,
+  .exp-cta-link {
+    transition: none;
+  }
+  .glass-card:hover,
+  .exp-cta-link:hover {
+    transform: none;
   }
 }
